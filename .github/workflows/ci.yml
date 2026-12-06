@@ -18,11 +18,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   go:
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('go.mod') != '' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - id: detect
+        run: echo "has_go=$([ -f go.mod ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.detect.outputs.has_go == 'true'
+        uses: actions/setup-go@v5
         with: { go-version-file: go.mod }
-      - run: go vet ./...
-      - run: go test -race -cover ./...
-      - run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - if: steps.detect.outputs.has_go == 'true'
+        run: go vet ./...
+      - if: steps.detect.outputs.has_go == 'true'
+        run: go test -race -cover ./...
+      - if: steps.detect.outputs.has_go == 'true'
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
