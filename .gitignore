@@ -1,0 +1,13 @@
+node_modules/
+dist/
+bin/
+*.log
+.env
+.env.*
+*.key
+*.pem
+cosign.key
+coverage/
+.DS_Store
+.idea/
+.vscode/
