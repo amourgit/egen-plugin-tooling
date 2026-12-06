@@ -3,7 +3,7 @@
 CLI `egen-plugin` (new, dev, validate, generate, build, pack, publish, verify, conformance), schémas JSON du manifeste v1, bibliothèque TypeScript pour backends de plugins, suite de conformité backend et gabarits.
 
 - **Langage** : Go (CLI) + TypeScript (SDK backend)
-- **Visibilité** : privé
+- **Visibilité** : public
 
 ## Règles de travail
 
