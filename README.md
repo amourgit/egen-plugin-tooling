@@ -13,6 +13,6 @@ CLI `egen-plugin` (new, dev, validate, generate, build, pack, publish, verify, c
 - `main` protégée : CI verte obligatoire. Aucun secret dans le dépôt (gitleaks en CI).
 - Licence : Apache-2.0.
 
-## À trancher
+## Décision
 
-Intégration avec la CLI `egen` TypeScript du framework : `egen plugin …` délègue au binaire Go (à confirmer par un ADR avant le premier ticket CL-xx).
+Décision (ADR-26) : le Core a rendu `egen` privé ; `egen-plugin` est un **binaire Go public et autonome** qui porte toutes les commandes (`new`, `dev`, `validate`, `generate`, `build`, `pack`, `publish`, `verify`, `conformance`). Les schémas JSON du manifeste et de `routes.json` (`schemas/`) sont la seule source de vérité de la validation ; un test de contrat (`conformance/`) vérifie que `egen-plugin` et l'outil interne du Core acceptent et refusent les mêmes manifestes. `egen-plugin dev` se branche sur une instance de développement : il n'embarque pas le Core.
